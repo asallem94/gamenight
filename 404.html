@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Game Night</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/">Game Night</a>
+        <nav class="nav" aria-label="Primary">
+          <a href="/monstermania/about/">Monster Mania 360</a>
+        </nav>
+      </div>
+    </header>
+    <main class="page">
+      <article class="sheet" id="page"></article>
+    </main>
+    <script>
+      (function () {
+        var page = document.getElementById("page");
+        var match = location.pathname.match(/\/monstermania\/play\/([A-Za-z0-9]{4,8})/i);
+        if (!match) {
+          document.title = "Page not found — Game Night";
+          page.innerHTML = "<h1>Page not found</h1><p><a href=\"/\">Back to Game Night</a></p>";
+          return;
+        }
+        var code = match[1].toUpperCase();
+        var appUrl = "monstermania://play/" + code;
+        document.title = "Join hunt " + code + " — Monster Mania 360";
+        page.innerHTML =
+          "<p class=\"meta\">Co-op hunt</p>" +
+          "<h1>Join hunt " + code + "</h1>" +
+          "<p>This opens Monster Mania on the waiting room. If you already chose a hunter name, you join this room.</p>" +
+          "<p class=\"lede\">" + code + "</p>" +
+          "<p><a class=\"pitch-cta\" id=\"open-app\" href=\"" + appUrl + "\">Open in the app</a></p>" +
+          "<div class=\"stores\">" +
+          "<a class=\"store-link\" href=\"https://apps.apple.com/app/monster-mania-360/id6817135673\">" +
+          "<img class=\"store-badge store-apple\" src=\"/images/app-store.svg\" alt=\"Download Monster Mania 360 on the App Store\" />" +
+          "</a>" +
+          "<a class=\"store-link\" href=\"https://play.google.com/store/apps/details?id=com.gamenight.monstermania\">" +
+          "<img class=\"store-badge store-google\" src=\"/images/google-play.png\" alt=\"Get Monster Mania 360 on Google Play\" />" +
+          "</a></div>";
+        setTimeout(function () {
+          location.href = appUrl;
+        }, 250);
+      })();
+    </script>
+  </body>
+</html>

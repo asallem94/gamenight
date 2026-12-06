@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Join a hunt — Monster Mania 360</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/">Game Night</a>
+        <nav class="nav" aria-label="Primary">
+          <a href="/monstermania/about/">Monster Mania 360</a>
+        </nav>
+      </div>
+    </header>
+    <main class="page">
+      <article class="sheet" id="invite">
+        <p class="meta">Co-op hunt</p>
+        <h1 id="title">Join a Monster Mania hunt</h1>
+        <p id="lede">Open the app to sit in the waiting room.</p>
+        <p id="code" class="lede"></p>
+        <p>
+          <a class="pitch-cta" id="open-app" href="monstermania://play">Open in the app</a>
+        </p>
+        <div class="stores">
+          <a class="store-link" href="https://apps.apple.com/app/monster-mania-360/id6817135673">
+            <img class="store-badge store-apple" src="/images/app-store.svg" alt="Download Monster Mania 360 on the App Store" />
+          </a>
+          <a class="store-link" href="https://play.google.com/store/apps/details?id=com.gamenight.monstermania">
+            <img class="store-badge store-google" src="/images/google-play.png" alt="Get Monster Mania 360 on Google Play" />
+          </a>
+        </div>
+      </article>
+    </main>
+    <script>
+      (function () {
+        var match = location.pathname.match(/\/monstermania\/play\/([A-Za-z0-9]{4,8})/i);
+        var query = location.search.match(/[?&]code=([A-Za-z0-9]{4,8})/i);
+        var code = (match && match[1] || query && query[1] || "").toUpperCase();
+        if (!code) return;
+        var appUrl = "monstermania://play/" + code;
+        document.title = "Join hunt " + code + " — Monster Mania 360";
+        document.getElementById("title").textContent = "Join hunt " + code;
+        document.getElementById("lede").textContent = "This opens Monster Mania on the waiting room. If you already chose a hunter name, you join this room.";
+        document.getElementById("code").textContent = code;
+        document.getElementById("open-app").href = appUrl;
+        setTimeout(function () {
+          location.href = appUrl;
+        }, 250);
+      })();
+    </script>
+  </body>
+</html>

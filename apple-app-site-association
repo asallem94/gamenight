@@ -1,0 +1,20 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": ["749GDMDWHK.com.gamenight.monstermania"],
+        "components": [
+          {
+            "/": "/monstermania/play/*",
+            "comment": "Hunt invite links open the installed Monster Mania app"
+          }
+        ]
+      },
+      {
+        "appID": "749GDMDWHK.com.gamenight.monstermania",
+        "paths": ["/monstermania/play/*"]
+      }
+    ]
+  }
+}
