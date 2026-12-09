@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Store — Monster Mania 360</title>
+    <meta
+      name="description"
+      content="Monster Mania 360 store: gems, energy, grenades, hunter skins, and membership for $19.99 a month."
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="store.css" />
+  </head>
+  <body class="mm-store">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="../../">Game Night</a>
+        <nav class="nav" aria-label="Primary">
+          <span class="nav-label">Monster Mania 360</span>
+          <a href="../about/">About</a>
+          <a href="./" aria-current="page">Store</a>
+          <a href="../privacy/">Privacy Policy</a>
+          <a href="../content/">Content Rights</a>
+        </nav>
+      </div>
+    </header>
+    <main class="page">
+      <div class="mm-board">
+        <div class="mm-top">
+          <div>
+            <h1>Store</h1>
+            <p class="mm-lead">Gems, energy, skins, and membership</p>
+          </div>
+          <form class="mm-hunter" id="hunter-form">
+            <label for="hunter-name">Hunter name</label>
+            <input id="hunter-name" name="hunter" maxlength="16" autocomplete="nickname" placeholder="Name from the app" required />
+          </form>
+          <div class="mm-pills" aria-label="Wallet">
+            <span class="mm-pill mm-pill-gems">Gems</span>
+            <span class="mm-pill mm-pill-energy">Energy</span>
+            <span class="mm-pill mm-pill-grenades">Grenades</span>
+          </div>
+          <div class="mm-filters" role="tablist" aria-label="Store categories">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="gems">Gems</button>
+            <button type="button" data-filter="energy">Energy</button>
+            <button type="button" data-filter="grenades">Grenades</button>
+            <button type="button" data-filter="skins">Skins</button>
+          </div>
+        </div>
+
+        <section class="mm-section" data-cat="offers" id="membership">
+          <div class="mm-section-head">
+            <h2>Special Offers</h2>
+            <span class="mm-badge mm-badge-amber">Limited</span>
+          </div>
+          <div class="mm-row">
+            <article class="mm-card mm-card-member">
+              <div class="mm-card-head">
+                <h3>Membership</h3>
+                <span class="mm-badge mm-badge-amber">Monthly</span>
+              </div>
+              <ul>
+                <li>Removes all ads in the app</li>
+                <li>Unlocks top-tier hunter skins</li>
+                <li>Extra versus host settings: up to 12 hunters and 6 teams</li>
+              </ul>
+              <button class="mm-price" type="button" data-sku="member">Subscribe · $19.99/mo</button>
+            </article>
+            <article class="mm-card">
+              <div class="mm-card-head">
+                <h3>Starter Pack</h3>
+                <span class="mm-badge mm-badge-amber">Best Value</span>
+              </div>
+              <ul>
+                <li>+1700 Gems</li>
+                <li>+20 Energy</li>
+              </ul>
+              <button class="mm-price" type="button" data-sku="sp1">Get Bundle · $1.99</button>
+            </article>
+            <article class="mm-card">
+              <div class="mm-card-head">
+                <h3>Daily Free Supply</h3>
+                <span class="mm-badge mm-badge-green">Free daily</span>
+              </div>
+              <p>Refreshes every 24 hours. Includes +5 Gems and +5 Energy.</p>
+              <a class="mm-price" href="monstermania://store">Claim in the app</a>
+            </article>
+          </div>
+        </section>
+
+        <section class="mm-section" data-cat="gems">
+          <div class="mm-section-head">
+            <h2>Gem Bundles</h2>
+            <span class="mm-badge mm-badge-sky">Purchase with money</span>
+          </div>
+          <div class="mm-row">
+            <article class="mm-card">
+              <h3>800 Gems</h3>
+              <button class="mm-price" type="button" data-sku="g1">$0.99</button>
+            </article>
+            <article class="mm-card">
+              <div class="mm-card-head">
+                <h3>4,400 Gems</h3>
+                <span class="mm-badge mm-badge-amber">Popular</span>
+              </div>
+              <p>+10% bonus</p>
+              <button class="mm-price" type="button" data-sku="g2">$4.99</button>
+            </article>
+            <article class="mm-card">
+              <h3>9,500 Gems</h3>
+              <p>+1,500 bonus</p>
+              <button class="mm-price" type="button" data-sku="g3">$9.99</button>
+            </article>
+            <article class="mm-card">
+              <div class="mm-card-head">
+                <h3>20,000 Gems</h3>
+                <span class="mm-badge mm-badge-amber">Best Value</span>
+              </div>
+              <p>+25% bonus</p>
+              <button class="mm-price" type="button" data-sku="g4">$19.99</button>
+            </article>
+            <article class="mm-card">
+              <h3>55,000 Gems</h3>
+              <p>+15,000 extra</p>
+              <button class="mm-price" type="button" data-sku="g5">$49.99</button>
+            </article>
+            <article class="mm-card">
+              <div class="mm-card-head">
+                <h3>120,000 Gems</h3>
+                <span class="mm-badge mm-badge-amber">Mega Pack</span>
+              </div>
+              <p>+50% extra</p>
+              <button class="mm-price" type="button" data-sku="g6">$99.99</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="mm-section" data-cat="energy">
+          <div class="mm-section-head">
+            <h2>Energy Refills</h2>
+            <span class="mm-badge mm-badge-green">Purchase with gems</span>
+          </div>
+          <div class="mm-row">
+            <article class="mm-card">
+              <div class="mm-card-head">
+                <h3>+5 Energy</h3>
+                <span class="mm-badge mm-badge-green">Quick Boost</span>
+              </div>
+              <a class="mm-price" href="monstermania://store">5 gems</a>
+            </article>
+            <article class="mm-card">
+              <div class="mm-card-head">
+                <h3>+10 Energy</h3>
+                <span class="mm-badge mm-badge-amber">Popular</span>
+              </div>
+              <a class="mm-price" href="monstermania://store">8 gems</a>
+            </article>
+            <article class="mm-card">
+              <div class="mm-card-head">
+                <h3>+20 Energy</h3>
+                <span class="mm-badge mm-badge-amber">Best Value</span>
+              </div>
+              <p>Full refill</p>
+              <a class="mm-price" href="monstermania://store">13 gems</a>
+            </article>
+            <article class="mm-card">
+              <div class="mm-card-head">
+                <h3>+50 Energy</h3>
+                <span class="mm-badge mm-badge-green">Super Charge</span>
+              </div>
+              <p>Mega battery</p>
+              <a class="mm-price" href="monstermania://store">22 gems</a>
+            </article>
+          </div>
+        </section>
+
+        <section class="mm-section" data-cat="grenades">
+          <div class="mm-section-head">
+            <h2>Grenades</h2>
+            <span class="mm-badge mm-badge-green">Purchase with gems</span>
+          </div>
+          <div class="mm-row">
+            <article class="mm-card">
+              <div class="mm-card-head">
+                <h3>1 Grenade</h3>
+                <span class="mm-badge mm-badge-green">Single</span>
+              </div>
+              <a class="mm-price" href="monstermania://store">25 gems</a>
+            </article>
+            <article class="mm-card">
+              <div class="mm-card-head">
+                <h3>5 Grenades</h3>
+                <span class="mm-badge mm-badge-sky">Bundle</span>
+              </div>
+              <a class="mm-price" href="monstermania://store">120 gems</a>
+            </article>
+            <article class="mm-card">
+              <div class="mm-card-head">
+                <h3>10 Grenades</h3>
+                <span class="mm-badge mm-badge-amber">Popular</span>
+              </div>
+              <a class="mm-price" href="monstermania://store">230 gems</a>
+            </article>
+            <article class="mm-card">
+              <div class="mm-card-head">
+                <h3>20 Grenades</h3>
+                <span class="mm-badge mm-badge-green">Stockpile</span>
+              </div>
+              <a class="mm-price" href="monstermania://store">440 gems</a>
+            </article>
+            <article class="mm-card">
+              <div class="mm-card-head">
+                <h3>25 Grenades</h3>
+                <span class="mm-badge mm-badge-sky">Bulk</span>
+              </div>
+              <a class="mm-price" href="monstermania://store">525 gems</a>
+            </article>
+            <article class="mm-card">
+              <div class="mm-card-head">
+                <h3>30 Grenades</h3>
+                <span class="mm-badge mm-badge-amber">Best Value</span>
+              </div>
+              <a class="mm-price" href="monstermania://store">600 gems</a>
+            </article>
+          </div>
+        </section>
+
+        <section class="mm-section" data-cat="skins">
+          <div class="mm-section-head">
+            <h2>Hunter skins</h2>
+            <span class="mm-badge mm-badge-rose">Gems · members for top tier</span>
+          </div>
+          <div class="mm-row">
+            <article class="mm-card"><h3><span class="mm-swatch" style="background:#111827"></span>Spike Top</h3><p>Hair</p><a class="mm-price" href="monstermania://store">480 gems</a></article>
+            <article class="mm-card"><h3><span class="mm-swatch" style="background:#fbbf24"></span>Sunny Floof</h3><p>Hair</p><a class="mm-price" href="monstermania://store">640 gems</a></article>
+            <article class="mm-card"><h3><span class="mm-swatch" style="background:#ef4444"></span>Mohawk</h3><p>Hair</p><a class="mm-price" href="monstermania://store">720 gems</a></article>
+            <article class="mm-card"><h3><span class="mm-swatch" style="background:#1c1917"></span>Afro</h3><p>Hair</p><a class="mm-price" href="monstermania://store">800 gems</a></article>
+            <article class="mm-card"><h3><span class="mm-swatch" style="background:#f1f5f9"></span>Sheep Wool</h3><p>Hair · top tier</p><a class="mm-price" href="monstermania://store">Member · 1,200 gems</a></article>
+            <article class="mm-card"><h3><span class="mm-swatch" style="background:#d97706"></span>Lion Mane</h3><p>Hair · top tier</p><a class="mm-price" href="monstermania://store">Member · 1,280 gems</a></article>
+            <article class="mm-card"><h3><span class="mm-swatch" style="background:#7c3aed"></span>Beanie</h3><p>Hat</p><a class="mm-price" href="monstermania://store">800 gems</a></article>
+            <article class="mm-card"><h3><span class="mm-swatch" style="background:#0369a1"></span>Ball Cap</h3><p>Hat</p><a class="mm-price" href="monstermania://store">880 gems</a></article>
+            <article class="mm-card"><h3><span class="mm-swatch" style="background:#0f172a"></span>Top Hat</h3><p>Hat · top tier</p><a class="mm-price" href="monstermania://store">Member · 1,120 gems</a></article>
+            <article class="mm-card"><h3><span class="mm-swatch" style="background:#0f172a"></span>Round Specs</h3><p>Glasses</p><a class="mm-price" href="monstermania://store">600 gems</a></article>
+            <article class="mm-card"><h3><span class="mm-swatch" style="background:#334155"></span>Aviators</h3><p>Glasses</p><a class="mm-price" href="monstermania://store">760 gems</a></article>
+            <article class="mm-card"><h3><span class="mm-swatch" style="background:#db2777"></span>Star Shades</h3><p>Glasses · top tier</p><a class="mm-price" href="monstermania://store">Member · 840 gems</a></article>
+            <article class="mm-card"><h3><span class="mm-swatch" style="background:#f8fafc"></span>Angel Wings</h3><p>Wings · top tier</p><a class="mm-price" href="monstermania://store">Member · 1,680 gems</a></article>
+            <article class="mm-card"><h3><span class="mm-swatch" style="background:#1e293b"></span>Bat Wings</h3><p>Wings · top tier</p><a class="mm-price" href="monstermania://store">Member · 1,840 gems</a></article>
+            <article class="mm-card"><h3><span class="mm-swatch" style="background:#f97316"></span>Ember Wings</h3><p>Wings · top tier</p><a class="mm-price" href="monstermania://store">Member · 2,000 gems</a></article>
+          </div>
+        </section>
+
+        <p class="mm-note" id="checkout-status" role="status"></p>
+        <p class="mm-note">
+          Card payments are handled by Stripe. Use the hunter name from the
+          app so gems, energy, and membership land on that save. Energy,
+          grenades, and skins that list a gem price are still spent inside the
+          app. Membership renews every month until it is canceled.
+        </p>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a href="../../">Game Night</a> ·
+        <a href="../about/">About</a> ·
+        <a href="./">Store</a> ·
+        <a href="../privacy/">Privacy Policy</a> ·
+        <a href="../content/">Content Rights</a><br />
+        <a href="mailto:gamenightmp@gmail.com">gamenightmp@gmail.com</a>
+        <p class="copyright">© 2026 Game Night Inc</p>
+      </div>
+    </footer>
+    <script>
+      (function () {
+        var api = "https://monstermania360api.fly.dev";
+        var nameInput = document.getElementById("hunter-name");
+        var status = document.getElementById("checkout-status");
+        var savedName = "";
+        try { savedName = localStorage.getItem("mm-hunter-name") || ""; } catch (error) {}
+        if (savedName) nameInput.value = savedName;
+        document.getElementById("hunter-form").addEventListener("submit", function (event) {
+          event.preventDefault();
+        });
+
+        function setStatus(message) {
+          status.textContent = message || "";
+        }
+
+        var params = new URLSearchParams(location.search);
+        if (params.get("checkout") === "success") {
+          setStatus("Payment received. Open Monster Mania with this hunter name to pick it up.");
+        } else if (params.get("checkout") === "cancel") {
+          setStatus("Checkout canceled.");
+        }
+
+        document.querySelectorAll("[data-sku]").forEach(function (button) {
+          button.addEventListener("click", function () {
+            var alias = nameInput.value.trim();
+            if (!alias) {
+              setStatus("Enter the hunter name from the app.");
+              nameInput.focus();
+              return;
+            }
+            try { localStorage.setItem("mm-hunter-name", alias); } catch (error) {}
+            setStatus("Opening Stripe…");
+            button.disabled = true;
+            fetch(api + "/store/checkout", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ sku: button.getAttribute("data-sku"), alias: alias }),
+            })
+              .then(function (response) {
+                return response.json().then(function (data) {
+                  return { ok: response.ok, data: data };
+                });
+              })
+              .then(function (result) {
+                if (!result.ok || !result.data.url) {
+                  throw new Error(result.data.error || "Could not start checkout");
+                }
+                location.href = result.data.url;
+              })
+              .catch(function (error) {
+                setStatus(error.message || "Could not start checkout");
+                button.disabled = false;
+              });
+          });
+        });
+
+        var buttons = document.querySelectorAll(".mm-filters button");
+        var sections = document.querySelectorAll(".mm-section");
+        buttons.forEach(function (button) {
+          button.addEventListener("click", function () {
+            var filter = button.getAttribute("data-filter");
+            buttons.forEach(function (item) {
+              item.setAttribute("aria-pressed", item === button ? "true" : "false");
+            });
+            sections.forEach(function (section) {
+              var cat = section.getAttribute("data-cat");
+              section.hidden = filter === "all" ? false : cat !== filter;
+            });
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
