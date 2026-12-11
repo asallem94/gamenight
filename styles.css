@@ -388,6 +388,14 @@ a:hover {
   cursor: pointer;
 }
 
+#google-signin {
+  min-height: 44px;
+}
+
+#google-signin iframe {
+  margin: 0 !important;
+}
+
 .signin-apple,
 .signin-google {
   display: inline-flex;

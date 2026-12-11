@@ -12,7 +12,7 @@
     <title>Membership — Game Night</title>
     <meta
       name="description"
-      content="Game Night membership is $8 a month. Sign in with Apple or Google for eSIM savings, no ads, extra skins, and extra game and map settings."
+      content="Game Night membership is $7.99 a month. Sign in with Google for eSIM savings, no ads, extra skins, and extra game and map settings."
     />
     <link rel="stylesheet" href="../styles.css" />
   </head>
@@ -33,12 +33,12 @@
       <p class="meta">Game Night</p>
       <h1>Membership</h1>
       <p class="lede">
-        Sign in with Apple or Google, then purchase a membership for $8 a month.
+        Sign in with Google, then purchase a membership for $7.99 a month.
       </p>
       <article class="pitch">
         <div class="membership-layout">
           <div>
-            <p class="membership-price">$8 <span>a month</span></p>
+            <p class="membership-price">$7.99 <span>a month</span></p>
             <p
               class="membership-status"
               id="membership-status"
@@ -51,15 +51,7 @@
                 </svg>
                 <span>Sign in with Apple</span>
               </button>
-              <button type="button" class="signin-google" data-provider="gmail">
-                <svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true">
-                  <path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.91c1.7-1.57 2.68-3.88 2.68-6.62z"/>
-                  <path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.91-2.26c-.81.54-1.84.86-3.05.86-2.34 0-4.33-1.58-5.04-3.71H.96v2.33A9 9 0 0 0 9 18z"/>
-                  <path fill="#FBBC05" d="M3.96 10.71A5.41 5.41 0 0 1 3.68 9c0-.59.1-1.17.28-1.71V4.96H.96A9 9 0 0 0 0 9c0 1.45.35 2.83.96 4.04l3-2.33z"/>
-                  <path fill="#EA4335" d="M9 3.58c1.32 0 2.51.45 3.44 1.35l2.58-2.59C13.46.89 11.43 0 9 0A9 9 0 0 0 .96 4.96L3.96 7.29C4.67 5.16 6.66 3.58 9 3.58z"/>
-                </svg>
-                <span>Sign in with Google</span>
-              </button>
+              <div id="google-signin"></div>
             </div>
             <button
               type="button"
@@ -67,23 +59,20 @@
               id="membership-subscribe"
               disabled
             >
-              Subscribe · $8/month
+              Subscribe · $7.99/month
             </button>
             <div class="membership-secondary">
-              <button type="button" id="membership-cancel" hidden>
-                Cancel membership
-              </button>
               <button type="button" id="membership-signout" hidden>
                 Sign out
               </button>
             </div>
             <p class="meta membership-note">
-              Sign-in on this page chooses Apple or Google in this browser.
-              Subscribing does not charge a card.
+              Subscribe opens Stripe checkout for $7.99 a month. Signing out
+              on this page does not cancel the subscription.
             </p>
           </div>
           <ul class="membership-benefits">
-            <li>10% off eSIMs in Journi</li>
+            <li id="esim-discount">Member discount on eSIMs in Journi</li>
             <li>
               No ads in Game Night games and partner apps
               <ul>
@@ -111,14 +100,30 @@
         <p class="copyright">© 2026 Game Night Inc</p>
       </div>
     </footer>
+    <script src="https://accounts.google.com/gsi/client" async></script>
     <script>
       (function () {
+        var API = "https://membership-api-production-8a75011e.up.railway.app";
+        var GOOGLE_CLIENT_ID =
+          "961461265531-9jgkrbh61sa8ul4dq43ssjb9dkmsj1u7.apps.googleusercontent.com";
         var key = "gamenight-membership";
         var status = document.getElementById("membership-status");
         var subscribe = document.getElementById("membership-subscribe");
         var signout = document.getElementById("membership-signout");
-        var cancel = document.getElementById("membership-cancel");
-        var providers = document.querySelectorAll("[data-provider]");
+        var apple = document.querySelector('[data-provider="apple"]');
+        var googleSlot = document.getElementById("google-signin");
+        var esimDiscount = document.getElementById("esim-discount");
+
+        fetch(API + "/v1/products/journi-travel-buddi/esim-discount")
+          .then(function (response) {
+            return response.json();
+          })
+          .then(function (body) {
+            var percent = Number(body && body.percentOff);
+            if (!esimDiscount || !Number.isFinite(percent)) return;
+            esimDiscount.textContent = percent + "% off eSIMs in Journi";
+          })
+          .catch(function () {});
 
         function read() {
           try {
@@ -130,76 +135,206 @@
 
         function write(state) {
           try {
-            if (!state.provider && !state.member) localStorage.removeItem(key);
-            else localStorage.setItem(key, JSON.stringify(state));
+            var next = {
+              provider: state.provider || "",
+              membershipId: state.membershipId || "",
+              manageToken: state.manageToken || "",
+              status: state.status || "",
+            };
+            if (!next.provider && !next.membershipId) localStorage.removeItem(key);
+            else localStorage.setItem(key, JSON.stringify(next));
+          } catch (error) {}
+        }
+
+        function token() {
+          try {
+            return sessionStorage.getItem(key + "-token") || "";
+          } catch (error) {
+            return "";
+          }
+        }
+
+        function setToken(value) {
+          try {
+            if (value) sessionStorage.setItem(key + "-token", value);
+            else sessionStorage.removeItem(key + "-token");
           } catch (error) {}
         }
 
         function providerName(provider) {
           if (provider === "apple") return "Apple";
-          if (provider === "gmail") return "Google";
+          if (provider === "google") return "Google";
           return "";
         }
 
         function render() {
           var state = read();
           var name = providerName(state.provider);
-          providers.forEach(function (button) {
-            var selected =
-              button.getAttribute("data-provider") === state.provider;
-            button.setAttribute("aria-pressed", selected ? "true" : "false");
-          });
-          subscribe.disabled = !name || !!state.member;
-          signout.hidden = !name;
-          cancel.hidden = !state.member;
-          if (state.member && name) {
+          var signedIn = name === "Google" && !!token();
+          if (apple) {
+            apple.setAttribute("aria-pressed", name === "Apple" ? "true" : "false");
+          }
+          subscribe.disabled = !signedIn || state.status === "active";
+          signout.hidden = !name && !state.membershipId;
+          if (state.status === "active") {
             status.textContent =
-              "Signed in with " +
-              name +
-              ". Membership is active at $8 a month.";
-            subscribe.textContent = "Member · $8/month";
-          } else if (name) {
+              "Membership is active at $7.99 a month" +
+              (name ? " for the " + name + " account." : ".");
+            subscribe.textContent = "Member · $7.99/month";
+          } else if (state.status === "pending") {
             status.textContent =
-              "Signed in with " +
-              name +
-              ". Purchase membership for $8 a month.";
-            subscribe.textContent = "Subscribe · $8/month";
+              "Checkout is open. Membership becomes active after Stripe confirms payment.";
+            subscribe.textContent = "Subscribe · $7.99/month";
+          } else if (signedIn) {
+            status.textContent =
+              "Signed in with Google. Purchase membership for $7.99 a month.";
+            subscribe.textContent = "Subscribe · $7.99/month";
           } else {
-            status.textContent = "Sign in with Apple or Google to purchase.";
-            subscribe.textContent = "Subscribe · $8/month";
+            status.textContent = "Sign in with Google to purchase.";
+            subscribe.textContent = "Subscribe · $7.99/month";
           }
         }
 
-        providers.forEach(function (button) {
-          button.addEventListener("click", function () {
-            var state = read();
-            state.provider = button.getAttribute("data-provider");
-            write(state);
-            render();
+        function refreshMembership() {
+          var state = read();
+          if (!state.membershipId || !state.manageToken) return Promise.resolve();
+          return fetch(API + "/v1/memberships/" + encodeURIComponent(state.membershipId), {
+            headers: { Authorization: "Bearer " + state.manageToken },
+          })
+            .then(function (response) {
+              return response.json().then(function (body) {
+                return { ok: response.ok, body: body };
+              });
+            })
+            .then(function (result) {
+              if (!result.ok || !result.body) return;
+              state.status = result.body.status || state.status;
+              write(state);
+              render();
+            })
+            .catch(function () {});
+        }
+
+        function onGoogle(response) {
+          if (!response || !response.credential) {
+            status.textContent = "Google did not return a sign-in.";
+            return;
+          }
+          var state = read();
+          state.provider = "google";
+          if (state.status !== "active") state.status = "";
+          write(state);
+          setToken(response.credential);
+          render();
+        }
+
+        function initGoogle() {
+          if (!window.google || !google.accounts || !google.accounts.id) return false;
+          google.accounts.id.initialize({
+            client_id: GOOGLE_CLIENT_ID,
+            callback: onGoogle,
+            auto_select: false,
           });
-        });
+          google.accounts.id.renderButton(googleSlot, {
+            type: "standard",
+            theme: "outline",
+            size: "large",
+            text: "signin_with",
+            shape: "rectangular",
+            width: 280,
+            logo_alignment: "left",
+          });
+          return true;
+        }
+
+        if (apple) {
+          apple.addEventListener("click", function () {
+            status.textContent =
+              "Apple sign-in on this website is not set up yet. Sign in with Google to subscribe.";
+          });
+        }
 
         subscribe.addEventListener("click", function () {
           var state = read();
-          if (!state.provider) return;
-          state.member = true;
-          write(state);
-          render();
-        });
-
-        cancel.addEventListener("click", function () {
-          var state = read();
-          state.member = false;
-          write(state);
-          render();
+          var identityToken = token();
+          if (state.provider !== "google" || !identityToken) return;
+          subscribe.disabled = true;
+          status.textContent = "Opening checkout…";
+          var page = location.origin + location.pathname;
+          fetch(API + "/v1/memberships", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              kind: "alliance",
+              provider: "google",
+              identityToken: identityToken,
+              successUrl: page + "?checkout=success",
+              cancelUrl: page + "?checkout=cancel",
+            }),
+          })
+            .then(function (response) {
+              return response.json().then(function (body) {
+                return { ok: response.ok, body: body };
+              });
+            })
+            .then(function (result) {
+              if (!result.ok) {
+                status.textContent =
+                  (result.body && result.body.error) || "Could not start checkout.";
+                render();
+                return;
+              }
+              var membership = result.body.membership || {};
+              state.membershipId = membership.id || state.membershipId;
+              state.manageToken = result.body.manageToken || state.manageToken;
+              state.status = membership.status || "pending";
+              write(state);
+              if (result.body.checkoutUrl) {
+                location.href = result.body.checkoutUrl;
+                return;
+              }
+              render();
+            })
+            .catch(function () {
+              status.textContent = "Could not reach the membership service.";
+              render();
+            });
         });
 
         signout.addEventListener("click", function () {
+          setToken("");
           write({});
+          if (window.google && google.accounts && google.accounts.id) {
+            google.accounts.id.disableAutoSelect();
+          }
           render();
         });
 
+        var params = new URLSearchParams(location.search);
+        var checkout = params.get("checkout");
         render();
+        if (checkout === "cancel") {
+          var canceled = read();
+          if (canceled.status !== "active") {
+            status.textContent = "Checkout was canceled. Membership is not active.";
+          }
+        }
+        refreshMembership().then(function () {
+          if (checkout !== "success") return;
+          var tries = 0;
+          var timer = setInterval(function () {
+            tries += 1;
+            refreshMembership().then(function () {
+              if (read().status === "active" || tries >= 5) clearInterval(timer);
+            });
+          }, 2000);
+        });
+
+        var googleTries = 0;
+        var googleTimer = setInterval(function () {
+          googleTries += 1;
+          if (initGoogle() || googleTries > 20) clearInterval(googleTimer);
+        }, 200);
       })();
     </script>
   </body>
